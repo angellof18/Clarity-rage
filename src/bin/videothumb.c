@@ -12,6 +12,8 @@ struct _Videothumb
    Evas_Object *o_img, *o_img2;
    Pending *pending;
    Ecore_Timer *cycle_timer;
+   Evas_Object *o_old; // RAGE-XFADE
+   Ecore_Animator *xfade; // RAGE-XFADE
    Ecore_Timer *launch_timer;
    const char *file;
    const char *realfile;
@@ -298,15 +300,54 @@ _cb_thumb_exe(void *data EINA_UNUSED, int type EINA_UNUSED, void *event)
    return EINA_TRUE;
 }
 
+// RAGE-XFADE: fundido entre frames
+static Eina_Bool
+_xfade_cb(void *data, double pos)
+{
+   Videothumb *sd = data;
+   double p = ecore_animator_pos_map(pos, ECORE_POS_MAP_SINUSOIDAL, 0.0, 0.0);
+   int al = (int)(255.0 * p);
+
+   if (sd->o_img) evas_object_color_set(sd->o_img, al, al, al, al);
+   if (pos >= 1.0)
+     {
+        if (sd->o_old) evas_object_del(sd->o_old);
+        sd->o_old = NULL;
+        sd->xfade = NULL;
+        return ECORE_CALLBACK_CANCEL;
+     }
+   return ECORE_CALLBACK_RENEW;
+}
+
+static void
+_xfade_swap(Videothumb *sd)
+{
+   if (sd->xfade) ecore_animator_del(sd->xfade);
+   sd->xfade = NULL;
+   if (sd->o_old) evas_object_del(sd->o_old);
+   sd->o_old = sd->o_img;
+   sd->o_img = sd->o_img2;
+   sd->o_img2 = NULL;
+   if (sd->o_img)
+     {
+        evas_object_color_set(sd->o_img, 0, 0, 0, 0);
+        if (sd->o_old) evas_object_stack_above(sd->o_img, sd->o_old);
+        sd->xfade = ecore_animator_timeline_add(0.80, _xfade_cb, sd);
+     }
+   else if (sd->o_old)
+     {
+        evas_object_del(sd->o_old);
+        sd->o_old = NULL;
+     }
+}
+
 static void
 _cb_preload(void *data, Evas *e EINA_UNUSED, Evas_Object *obj EINA_UNUSED, void *info EINA_UNUSED)
 {
    Videothumb *sd = evas_object_smart_data_get(data);
 
    if (!sd) return;
-   if (sd->o_img) evas_object_del(sd->o_img);
-   sd->o_img = sd->o_img2;
-   sd->o_img2 = NULL;
+   _xfade_swap(sd); // RAGE-XFADE
    sd->iw = 0;
    sd->ih = 0;
    if (sd->o_img) evas_object_image_size_get(sd->o_img, &(sd->iw), &(sd->ih));
@@ -506,6 +547,10 @@ _smart_del(Evas_Object *obj)
    if (sd->realpath) free(sd->realpath);
    if (sd->o_img) evas_object_del(sd->o_img);
    if (sd->o_img2) evas_object_del(sd->o_img2);
+   if (sd->xfade) ecore_animator_del(sd->xfade); // RAGE-XFADE
+   sd->xfade = NULL;
+   if (sd->o_old) evas_object_del(sd->o_old);
+   sd->o_old = NULL;
    if (sd->cycle_timer) ecore_timer_del(sd->cycle_timer);
 
    sd->pending = NULL;
@@ -664,7 +709,7 @@ videothumb_autocycle_set(Evas_Object *obj, Eina_Bool enabled)
         return;
      }
    if (sd->cycle_timer) return;
-   sd->cycle_timer = ecore_timer_add(0.5, _cb_cycle, obj);
+   sd->cycle_timer = ecore_timer_add(2.50, _cb_cycle, obj); // RAGE-CYCLE (antes 0.5 s)
 }
 
 void
