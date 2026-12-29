@@ -56,13 +56,13 @@ typedef struct
 #define FULLSCREEN_COLS   6
 #define FULLSCREEN_ROWS   3
 // these gets scaled by scaling factor anyway...
-#define ITEM_MIN_W      100
-#define ITEM_MIN_H      100
-#define ITEM_MAX_W      140
-#define ITEM_MAX_H      140
-#define ITEM_ASPECT_MIN  50
-#define ITEM_ASPECT_MAX 150
-
+/* RAGE-ASPECT: miniaturas apaisadas */
+#define ITEM_MIN_W      135
+#define ITEM_MIN_H      90
+#define ITEM_MAX_W      180
+#define ITEM_MAX_H      120
+#define ITEM_ASPECT_MIN  150
+#define ITEM_ASPECT_MAX 190
 static char *selfile = NULL;
 static Entry *selentry = NULL;
 static int seli = 0;

@@ -39,7 +39,8 @@ color_classes {
 collections {
 
 #define CTRLSIZE 26
-   group { name: "rage/core";
+   group { name: "rage/core"; // RAGE-PLAYER
+   images.image: "rage_track.png" COMP; // RAGE-CORE
       images.image: "vg1.png" COMP;
 
       images.image: "shadow_circle_horiz.png" COMP;
@@ -134,11 +135,12 @@ collections {
          //// -- BACKGROUND
          part { name: "bg"; type: RECT; mouse_events: 0;
             description { state: "default" 0.0;
-               color_class: "/bg/normal/background";
+               color_class: ":bg";
             }
          }
          part { name: "vg1"; mouse_events: 0;
             description { state: "default" 0.0;
+               visible: 0;
                fixed: 1 1;
                rel2.relative: 1.0 0.5;
                image.normal: "vg1.png";
@@ -669,8 +671,7 @@ collections {
          part { name: "controlbar"; type: RECT; mouse_events: 0;
             clip_to: "controlbar_clip";
             description { state: "default" 0.0;
-               color: 255 255 255 128; // no cc
-               color_class: "/bg/normal";
+               color: 14 14 18 215;
                rel1.to: "rage.pos.prev.swallow";
             }
             description { state: "novideo" 0.0;
@@ -698,11 +699,25 @@ collections {
                visible: 1;
             }
          }
+         part { name: "crow_ref"; type: SPACER; // RAGE-CORE
+            scale: 1;
+            description { state: "default" 0.0;
+               rel1.relative: 0.0 1.0;
+               rel1.offset: 0 -5;
+               rel2.offset: -1 -5;
+               offscale;
+            }
+         }
          part { name: "bar_bg"; type: SPACER;
             description { state: "default" 0.0;
                fixed: 1 1;
-               rel1.offset: 0 -1;
-               rel1.relative: 0.0 1.0;
+               rel1.to: "rage.pos.next.swallow";
+               rel1.relative: 1.0 0.5;
+               rel1.offset: 12 0;
+               rel2.to_x: "rage.pos";
+               rel2.to_y: "rage.pos.next.swallow";
+               rel2.relative: 0.0 0.5;
+               rel2.offset: -12 0;
                min: 1 1;
             }
          }
@@ -723,16 +738,43 @@ collections {
             }
          }
 
-         part { name: "bar"; type: RECT; mouse_events: 0;
+         // RAGE-BARFIX
+         part { name: "bar_track"; mouse_events: 0; // RAGE-CORE
+            scale: 1;
             clip_to: "controlbar_clip";
             description { state: "default" 0.0;
-               fixed: 1 1;
-               color_class: "/bg/selected";
-               rel1.offset: 0 -5;
-               rel1.relative: 0.0 1.0;
-               rel1.to_x: "bar_bg";
+               rel1.to: "bar_bg";
+               rel1.relative: 0.0 0.5;
+               rel1.offset: 0 -2;
+               rel2.to: "bar_bg";
+               rel2.relative: 1.0 0.5;
+               rel2.offset: -1 2;
+               image.normal: "rage_track.png";
+               image.border: 3 3 3 3;
+               image.middle: SOLID;
+               fill.smooth: 0;
+               color: 255 255 255 60;
+               offscale;
+            }
+         }
+         part { name: "bar"; mouse_events: 0;
+            scale: 1;
+            clip_to: "controlbar_clip";
+            description { state: "default" 0.0;
+               rel1.to: "bar_bg";
+               rel1.relative: 0.0 0.5;
+               rel1.offset: 0 -2;
                rel2.to_x: "rage.dragable.pos";
-               min: 0 5;
+               rel2.to_y: "bar_bg";
+               rel2.relative: 0.5 0.5;
+               rel2.offset: 0 2;
+               image.normal: "rage_track.png";
+               image.border: 3 3 3 3;
+               image.middle: SOLID;
+               fill.smooth: 0;
+               color_class: "/bg/selected";
+               min: 4 4;
+               offscale;
             }
          }
 
@@ -763,9 +805,9 @@ collections {
             description { state: "default" 0.0;
                fixed: 1 1;
                rel1.relative: 0.0 0.0;
-               rel1.to_y: "dragover_event";
+               rel1.to_y: "crow_ref";
                rel2.relative: 0.0 0.0;
-               rel2.to_y: "dragover_event";
+               rel2.to_y: "crow_ref";
                min: CTRLSIZE CTRLSIZE;
                align: 0.0 1.0;
             }
@@ -775,10 +817,10 @@ collections {
             description { state: "default" 0.0;
                fixed: 1 1;
                rel1.to_x: "rage.pos.prev.swallow";
-               rel1.to_y: "dragover_event";
+               rel1.to_y: "crow_ref";
                rel1.relative: 1.0 0.0;
                rel2.to_x: "rage.pos.prev.swallow";
-               rel2.to_y: "dragover_event";
+               rel2.to_y: "crow_ref";
                rel2.relative: 1.0 0.0;
                min: CTRLSIZE CTRLSIZE;
                align: 0.0 1.0;
@@ -789,10 +831,10 @@ collections {
             description { state: "default" 0.0;
                fixed: 1 1;
                rel1.to_x: "rage.pos.play.swallow";
-               rel1.to_y: "dragover_event";
+               rel1.to_y: "crow_ref";
                rel1.relative: 1.0 0.0;
                rel2.to_x: "rage.pos.play.swallow";
-               rel2.to_y: "dragover_event";
+               rel2.to_y: "crow_ref";
                rel2.relative: 1.0 0.0;
                min: CTRLSIZE CTRLSIZE;
                align: 0.0 1.0;
@@ -803,9 +845,9 @@ collections {
             clip_to: "controlbar_clip";
             description { state: "default" 0.0;
                fixed: 1 1;
-               rel1.to_y: "dragover_event";
+               rel1.to_y: "crow_ref";
                rel1.relative: 1.0 0.0;
-               rel2.to_y: "dragover_event";
+               rel2.to_y: "crow_ref";
                rel2.relative: 1.0 0.0;
                min: (CTRLSIZE*4) CTRLSIZE;
                align: 1.0 1.0;
@@ -819,11 +861,11 @@ collections {
                rel.to: "rage.pos.prev.swallow";
                image.normal: "icon_prev.png";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "pos_prevev"; type: RECT;
@@ -867,11 +909,11 @@ collections {
                rel.to: "rage.pos.play.swallow";
                image.normal: "icon_play.png";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "pos_pauseev"; type: RECT;
@@ -897,11 +939,11 @@ collections {
                rel.to: "rage.pos.play.swallow";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
                image.normal: "icon_pause.png";
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "pos_playev"; type: RECT;
@@ -938,11 +980,11 @@ collections {
                rel.to: "rage.pos.next.swallow";
                image.normal: "icon_next.png";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "pos_nextev"; type: RECT;
@@ -998,11 +1040,11 @@ collections {
                align: 1.0 0.5;
                image.normal: "icon_volume.png";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "vol2"; scale: 1;
@@ -1014,11 +1056,11 @@ collections {
                align: 1.0 0.5;
                image.normal: "icon_mute.png";
                min: CTRLSIZE CTRLSIZE; max: CTRLSIZE CTRLSIZE;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "volev"; type: RECT;
@@ -1070,18 +1112,19 @@ collections {
             action: SIGNAL_EMIT "pos,action,play" "rage";
          }
 
+         // RAGE-BARFIX2
          part { name: "rage.pos"; type: TEXT; mouse_events: 0;
             clip_to: "controlbar_clip";
             scale: 1;
             description { state: "default" 0.0;
                fixed: 1 1;
-               rel1.to: "pos_next";
-               rel1.relative: 1.0 0.0;
-               rel1.offset: 4 0;
+               rel1.to: "slash";
+               rel1.relative: 0.0 0.0;
+               rel1.offset: -5 0;
                rel2.to: "slash";
                rel2.relative: 0.0 1.0;
                rel2.offset: -5 -1;
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                align: 1.0 0.5;
                text { font: "Sans"; size: 8;
                   align: 1.0 0.5;
@@ -1101,7 +1144,7 @@ collections {
                rel2.to: "rage.length";
                rel2.relative: 0.0 1.0;
                rel2.offset: -5 -1;
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                align: 1.0 0.5;
                text { font: "Sans"; size: 8;
                   align: 1.0 0.5;
@@ -1124,7 +1167,7 @@ collections {
                rel2.to_x: "vol";
                rel2.relative: 0.0 1.0;
                rel2.offset: -1 -1;
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                align: 1.0 0.5;
                text { font: "Sans"; size: 8;
                   align: 1.0 0.5;
@@ -1158,7 +1201,7 @@ collections {
                min: 20 20; max: 20 20;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1181,7 +1224,7 @@ collections {
                align: 0.0 0.0;
                min: 40 5; max: 40 5;
                color: 255 255 255 128; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                offscale;
             }
          }
@@ -1190,7 +1233,7 @@ collections {
             description { state: "default" 0.0;
                fixed: 1 1;
                rel.to: "vol_indicator_bg";
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
             }
          }
          part { name: "vol_indicator"; type: RECT; mouse_events: 0;
@@ -1217,7 +1260,7 @@ collections {
                min: 20 20; max: 20 20;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1242,7 +1285,7 @@ collections {
                min: 20 20; max: 20 20;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1267,7 +1310,7 @@ collections {
                min: 20 20; max: 20 20;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1300,7 +1343,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1321,7 +1364,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1342,7 +1385,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1363,7 +1406,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1384,7 +1427,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1405,7 +1448,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1426,7 +1469,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1447,7 +1490,7 @@ collections {
                min: 40 40; max: 40 40;
                aspect: 1.0 1.0; aspect_preference: BOTH;
                color: 255 255 255 0; // no cc
-               color_class: "/fg/selected";
+               color: 255 255 255 255;
                visible: 0;
             }
             description { state: "visible" 0.0;
@@ -1514,11 +1557,11 @@ collections {
                rel.to: "rage.win.close";
                image.normal: "icon_close.png";
                min: 20 20; max: 20 20;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "closeev"; type: RECT;
@@ -1578,11 +1621,11 @@ collections {
                rel.to: "rage.win.fullscreen";
                image.normal: "icon_fullscreen.png";
                min: 20 20; max: 20 20;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "fullscreenev"; type: RECT;
@@ -1608,11 +1651,11 @@ collections {
                rel.to: "rage.win.fullscreen";
                image.normal: "icon_unfullscreen.png";
                min: 20 20; max: 20 20;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "unfullscreenev"; type: RECT;
@@ -1639,11 +1682,11 @@ collections {
                rel.to: "rage.options.swallow";
                image.normal: "icon_spanner.png";
                min: 20 20; max: 20 20;
-               color_class: "/fg/normal";
+               color: 255 255 255 235;
             }
             description { state: "active" 0.0;
                inherit: "default" 0.0;
-               color_class: "/fg/pressed";
+               color_class: "/bg/selected";
             }
          }
          part { name: "optev"; type: RECT;
@@ -1693,8 +1736,9 @@ collections {
             clip_to: "posclip";
             description { state: "default" 0.0;
                rel1.to_x: "bar_bg";
-               rel1.to_y: "posevent";
+               rel1.to_y: "rage.pos.next.swallow";
                rel2.to_x: "bar_bg";
+               rel2.to_y: "rage.pos.next.swallow";
                color: 0 0 0 0; // no cc
                fixed: 1 1;
             }
@@ -2104,6 +2148,8 @@ collections {
    group { name: "rage/browser/item";
       images.image: "win_shadow.png" COMP;
       images.image: "dimmer.png" COMP;
+      images.image: "rage_tile_mask.png" COMP; // RAGETILE2
+      images.image: "rage_tile_ring.png" COMP;
 
       styles {
          style { name: "browser_item_label";
@@ -2115,28 +2161,44 @@ collections {
       }
 
       parts {
-         part { name: "shadow"; mouse_events: 0;
+         // RAGETILE3
+         part { name: "shadow"; mouse_events: 0; scale: 1; // RAGETILE2
             description { state: "default" 0.0;
                fixed: 1 1;
-               rel.to: "clip";
-               color_class: "/shadow/normal";
-               image.normal: "win_shadow.png";
-               image.border: 14 14 14 14;
-               image.middle: 0;
-               rel1.offset: -7  -3;
-               rel2.offset: 6 11;
+               rel.to: "rmask";
+               rel1.offset: -3 -3;
+               rel2.offset: 3 3;
+               image.normal: "rage_tile_mask.png";
+               image.border: 12 12 12 12;
+               image.middle: SOLID;
                fill.smooth: 0;
+               color: 0 0 0 26; // no cc
+               offscale;
+            }
+         }
+         part { name: "rmask"; mouse_events: 0; scale: 1; // RAGETILE2
+            description { state: "default" 0.0;
+               rel1.offset: 6 6;
+               rel2.offset: -7 -7;
+               image.normal: "rage_tile_mask.png";
+               image.border: 12 12 12 12;
+               image.middle: SOLID;
+               fill.smooth: 0;
+               offscale;
             }
          }
          part { name: "base"; type: RECT; mouse_events: 0;
+            clip_to: "rmask";
             description { state: "default" 0.0;
                color: 0 0 0 255; // no cc
-               rel.to: "clip";
+               rel.to: "rmask";
             }
          }
 
          part { name: "clip"; type: RECT;
+            clip_to: "rmask";
             description { state: "default" 0.0;
+               rel.to: "rmask";
                color: 192 192 192 255; // no cc
             }
             description { state: "selected" 0.0;
@@ -2164,9 +2226,9 @@ collections {
             description { state: "default" 0.0;
                fixed: 1 1;
                align: 0.0 1.0;
-               rel1.offset: 5 5;
+               rel1.offset: 12 10;
                rel.to: "clip";
-               rel2.offset: -6 -10;
+               rel2.offset: -13 -12;
                color_class: "/fg/selected";
                text { font: "Sans"; size: 20;
                   style: "browser_item_label";
@@ -2183,21 +2245,19 @@ collections {
                text.style: "browser_item_label_fullscreen";
             }
          }
-         part { name: "glow"; type: RECT; mouse_events: 0;
-            scale: 1;
+         part { name: "glow"; mouse_events: 0; scale: 1; // RAGETILE2
             description { state: "default" 0.0;
-               rel.to: "clip";
-               rel1.relative: 0.0 1.0;
-               align: 0.0 1.0;
+               rel.to: "rmask";
+               image.normal: "rage_tile_ring.png";
+               image.border: 12 12 12 12;
+               image.middle: NONE;
+               fill.smooth: 0;
                color_class: "/bg/selected";
                color: 255 255 255 0; // no cc
-               visible: 0;
             }
             description { state: "selected" 0.0;
                inherit: "default" 0.0;
-               min: 0 5;
                color: 255 255 255 255; // no cc
-               visible: 1;
             }
          }
          program { signal: "rage,state,selected"; source: "rage";
