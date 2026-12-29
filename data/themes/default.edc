@@ -125,7 +125,8 @@ collections {
                }
                t = get_int(pos_timer);
                if (t) cancel_timer(t);
-               t = timer(5.0, "pos_timeout", 1);
+               // RAGE-IDLE (antes 5.0 s)
+               t = timer(1.50, "pos_timeout", 1);
                set_int(pos_timer, t);
             }
          }
@@ -1862,12 +1863,12 @@ collections {
          }
          program { name: "poshide";
             action: STATE_SET "default" 0.0;
-            transition: SINUSOIDAL 1.0;
+            transition: SINUSOIDAL 0.40;
             target: "posclip";
          }
          program { name: "cbarhide";
             action: STATE_SET "default" 0.0;
-            transition: SINUSOIDAL 1.0;
+            transition: SINUSOIDAL 0.40;
             target: "controlbar_clip";
          }
 
