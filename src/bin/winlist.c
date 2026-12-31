@@ -4,6 +4,7 @@
 #include "winvid.h"
 #include "winlist.h"
 #include "video.h"
+#include "colors.h" // RAGE-DYNCOLORS
 
 static Evas_Object *tb = NULL;
 static Evas_Object *sc, *rc, *bx;
@@ -169,6 +170,7 @@ _fill_box(Evas_Object *win)
         elm_object_focus_allow_set(o, EINA_FALSE);
         snprintf(buf, sizeof(buf), "%s/themes/default.edj", elm_app_data_dir_get());
         elm_layout_file_set(o, buf, "rage/list/item");
+        rage_colors_apply(o);
         evas_object_size_hint_weight_set(o, EVAS_HINT_EXPAND, 0.0);
         evas_object_size_hint_align_set(o, -1.0, 0.5);
         elm_layout_signal_callback_add(o, "rage,selected", "rage", _cb_selected, win);

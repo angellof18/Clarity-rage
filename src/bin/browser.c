@@ -7,6 +7,7 @@
 #include "key.h"
 #include "dnd.h"
 #include "util.h"
+#include "colors.h" // RAGE-DYNCOLORS
 
 typedef struct _Message Message;
 typedef struct _Entry Entry;
@@ -368,6 +369,7 @@ _entry_files_pop_eval(Evas_Object *win, Entry *entry)
                   snprintf(buf, sizeof(buf), "%s/themes/default.edj",
                            elm_app_data_dir_get());
                   elm_layout_file_set(o, buf, "rage/browser/item");
+                  rage_colors_apply(o);
                   if (elm_win_fullscreen_get(win))
                     elm_layout_signal_emit(base, "state,fullscreen", "rage");
                   else
@@ -613,6 +615,7 @@ _fill_feedback(void *data, Ecore_Thread *th, void *msg)
                        elm_object_focus_allow_set(o, EINA_FALSE);
                        snprintf(buf, sizeof(buf), "%s/themes/default.edj", elm_app_data_dir_get());
                        elm_layout_file_set(o, buf, "rage/browser/entry");
+                       rage_colors_apply(o);
                        if (elm_win_fullscreen_get(win))
                          elm_layout_signal_emit(entry->base, "state,fullscreen", "rage");
                        else
@@ -1090,6 +1093,11 @@ browser_show(Evas_Object *win)
         bx = elm_box_add(win);
 
         sc = elm_scroller_add(win);
+        { /* RAGE-BGFLAT: sin recuadro de fondo; se ve el :bg de la ventana */
+           Evas_Object *flat_edje = elm_layout_edje_get(sc);
+           if (flat_edje)
+             edje_object_color_class_set(flat_edje, "/bg/normal/scroller/base", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        }
         evas_object_event_callback_add(sc, EVAS_CALLBACK_RESIZE, _cb_scroller_resize, win);
         dnd_init(win, sc);
         elm_object_style_set(sc, "noclip");

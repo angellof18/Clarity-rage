@@ -11,6 +11,7 @@
 #include "albumart.h"
 #include "browser.h"
 #include "mpris.h"
+#include "colors.h" // RAGE-DYNCOLORS
 
 static void
 _cb_fullscreen(void *data EINA_UNUSED, Evas_Object *obj, void *event EINA_UNUSED)
@@ -614,6 +615,7 @@ win_add(void)
    o = elm_layout_add(win);
    snprintf(buf, sizeof(buf), "%s/themes/default.edj", elm_app_data_dir_get());
    elm_layout_file_set(o, buf, "rage/core");
+   rage_colors_apply(o);
    evas_object_size_hint_weight_set(o, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
    elm_win_resize_object_add(win, o);
    evas_object_show(o);
